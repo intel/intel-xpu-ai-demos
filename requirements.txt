@@ -1,0 +1,16 @@
+# Shared prerequisites for running the notebooks in this repository.
+#
+#   python -m pip install -r requirements.txt
+#
+# This installs the notebook environment only. Every demo installs its own model
+# libraries in its first step, so this list stays small on purpose.
+#
+# PyTorch is deliberately NOT listed here. The notebooks detect a working
+# PyTorch-for-Intel-XPU installation and leave it alone; if none is present, they
+# install the version they were verified with. Pinning it here would risk
+# overwriting an installation that already works.
+
+jupyterlab>=4.0
+notebook>=7.0
+ipywidgets>=8.0
+pyyaml>=6.0          # used by the tools in tools/

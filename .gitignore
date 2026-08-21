@@ -1,0 +1,27 @@
+# Notebook state
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+
+# Output written by the demos as they run
+*_artifacts/
+yolo26_results/
+.gradio/
+gradio_cached_examples/
+
+# Model weights and samples downloaded at run time
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.onnx
+*.wav
+*.mp3
+*.mp4
+*.gif
+
+# Local environment
+.venv/
+venv/
+.env
+.DS_Store

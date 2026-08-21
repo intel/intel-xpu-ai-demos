@@ -1,0 +1,483 @@
+# Demo catalog — the single source of truth for this repository.
+#
+# README.md, docs/CATALOG.md and every demo's README.md are GENERATED from this
+# file by `tools/generate_docs.py`. Edit this file, then re-run the generator.
+# `tools/check_repo.py` verifies that each entry still matches its notebook.
+#
+# Field reference
+#   id           two-digit demo number, matches the notebook filename prefix
+#   title        customer-facing name, taken from the notebook's own header
+#   tagline      one-sentence summary, taken from the notebook's own header
+#   use_case     grouping key for the catalog (see `groups` at the end)
+#   serving      how the model runs: "container" (vLLM/SGLang in Docker) or
+#                "on-device" (PyTorch in the notebook's own process)
+#   image        default container image; null for on-device demos.
+#                Verified against the notebook by tools/check_repo.py.
+#   default_model  model the notebook selects with no user input
+#   models       every model the notebook offers, with its licence
+#   inputs       what the customer supplies
+#   outputs      what the demo produces
+#   flow         pipeline stages, rendered as the flow diagram
+#   ui           surfaces the demo exposes
+#   status       ready | ready-for-review
+#
+# NOTE ON IMAGE VERSIONS: the default image differs per demo on purpose. Each
+# one is the version that demo was verified against; a newer image is not
+# automatically better for a given model. Do not normalise these.
+
+schema_version: 1
+
+demos:
+  - id: "01"
+    title: "AI Studio with Gemma 4"
+    tagline: >-
+      Run Google's Gemma 4 multimodal models on Intel GPUs — text, images,
+      documents, OCR, charts, screenshots, audio and video in one notebook.
+    notebook: 01_Gemma4_Multimodal_Studio.ipynb
+    use_case: multimodal
+    serving: container
+    image: vllm/vllm-openai-xpu:v0.26.0
+    default_model: google/gemma-4-E2B-it
+    models:
+      - { id: google/gemma-4-E2B-it,     licence: "Gemma Terms of Use", note: "fits B50" }
+      - { id: google/gemma-4-E4B-it,     licence: "Gemma Terms of Use", note: "B60 / B70" }
+      - { id: google/gemma-4-26B-A4B-it, licence: "Gemma Terms of Use", note: "mixture-of-experts · multi-GPU" }
+      - { id: google/gemma-4-31B-it,     licence: "Gemma Terms of Use", note: "multi-GPU" }
+    inputs:  ["Text prompt", "Image", "PDF or scanned document", "Chart or screenshot", "Audio clip", "Video clip"]
+    outputs: ["Streamed text answer grounded in whatever you supplied"]
+    flow:
+      - { icon: "📥", label: "Your content",      detail: "text · image · PDF · chart · screen · audio · video" }
+      - { icon: "🐳", label: "vLLM on Intel XPU", detail: "OpenAI-compatible server in Docker" }
+      - { icon: "🤖", label: "Gemma 4",           detail: "multimodal understanding & reasoning" }
+      - { icon: "💬", label: "Streaming answer",  detail: "tokens appear live, all on your hardware" }
+    ui: ["Interactive notebook panel"]
+    status: ready
+
+  - id: "02"
+    title: "Hello World — vLLM Edition"
+    tagline: >-
+      The simplest way to see production AI serving on an Intel GPU: launch vLLM
+      in Docker, then chat with a live model over the OpenAI-compatible API.
+    notebook: 02_Hello_World_vLLM.ipynb
+    use_case: getting-started
+    serving: container
+    image: vllm/vllm-openai-xpu:v0.26.0
+    default_model: meta-llama/Llama-3.2-3B-Instruct
+    models:
+      - { id: meta-llama/Llama-3.2-3B-Instruct,        licence: "Llama 3.2 Community",  note: "" }
+      - { id: meta-llama/Llama-3.1-8B-Instruct,        licence: "Llama 3.1 Community" }
+      - { id: Qwen/Qwen3-4B,                           licence: Apache-2.0 }
+      - { id: Qwen/Qwen3-8B,                           licence: Apache-2.0 }
+      - { id: Qwen/Qwen3-14B,                          licence: Apache-2.0,             note: "multi-GPU" }
+      - { id: google/gemma-3-4b-it,                    licence: "Gemma Terms of Use" }
+      - { id: microsoft/Phi-4-mini-instruct,           licence: MIT }
+      - { id: mistralai/Mistral-7B-Instruct-v0.3,      licence: Apache-2.0 }
+      - { id: NousResearch/Hermes-3-Llama-3.1-8B,      licence: "Llama 3.1 Community" }
+      - { id: deepseek-ai/DeepSeek-R1-0528-Qwen3-8B,   licence: MIT }
+      - { id: tiiuae/Falcon3-7B-Instruct,              licence: "Falcon LLM Licence" }
+      - { id: nvidia/Llama-3.1-Nemotron-Nano-8B-v1,    licence: "NVIDIA Open Model Licence" }
+    inputs:  ["Text prompt typed in the notebook or the app"]
+    outputs: ["Answer streamed back token-by-token"]
+    flow:
+      - { icon: "📓", label: "You type a prompt",        detail: "in the notebook" }
+      - { icon: "🔌", label: "OpenAI-compatible API",    detail: "/v1/chat/completions" }
+      - { icon: "🐳", label: "vLLM engine in Docker",    detail: "started for you" }
+      - { icon: "🎮", label: "Intel Arc Pro GPU",        detail: "runs your chosen model" }
+      - { icon: "💬", label: "Streamed answer",          detail: "Server-Sent Events, 100% local" }
+    ui: ["Interactive notebook panel"]
+    status: ready
+
+  - id: "03"
+    title: "RAG Document Chatbot"
+    tagline: >-
+      Ask questions about your own PDFs. The notebook chunks and embeds the
+      document, retrieves the passages that matter, and answers with citations.
+    notebook: 03_RAG_Document_Chatbot.ipynb
+    use_case: documents
+    serving: container
+    image: vllm/vllm-openai-xpu:v0.26.0
+    default_model: Qwen/Qwen3-4B
+    models:
+      - { id: Qwen/Qwen3-4B,                      licence: Apache-2.0, note: "" }
+      - { id: Qwen/Qwen3-8B,                      licence: Apache-2.0 }
+      - { id: Qwen/Qwen3-14B,                     licence: Apache-2.0, note: "multi-GPU" }
+      - { id: meta-llama/Llama-3.1-8B-Instruct,   licence: "Llama 3.1 Community" }
+      - { id: mistralai/Mistral-7B-Instruct-v0.3, licence: Apache-2.0 }
+      - { id: google/gemma-3-4b-it,               licence: "Gemma Terms of Use" }
+      - { id: sentence-transformers/all-MiniLM-L6-v2, licence: Apache-2.0, note: "embeddings · CPU" }
+    inputs:  ["A PDF you upload (or a public arXiv paper fetched at run time)", "Your question in plain language"]
+    outputs: ["Streamed answer grounded in the document", "Page-level source citations"]
+    flow:
+      - { icon: "📄", label: "Your PDF",            detail: "upload, or the public sample" }
+      - { icon: "🧩", label: "Chunk & embed",       detail: "sentence-transformers on CPU" }
+      - { icon: "🗃️", label: "Vector store",        detail: "ChromaDB" }
+      - { icon: "🔍", label: "Retrieve passages",   detail: "cosine similarity search" }
+      - { icon: "🤖", label: "LLM on Intel GPU",    detail: "answers only from what it retrieved" }
+      - { icon: "📝", label: "Answer + citations",  detail: "streamed, with page numbers" }
+    ui: ["Gradio app", "Inline notebook panel"]
+    status: ready
+
+  - id: "04"
+    title: "AI Photo Booth"
+    tagline: >-
+      Turn an idea or a photo into artwork in ten styles — a vision model, a
+      language model and an image model working together on one Intel GPU.
+    notebook: 04_AI_Photo_Booth.ipynb
+    use_case: creative
+    serving: container
+    image: vllm/vllm-openai-xpu:v0.26.0
+    # This demo runs two containers: the vLLM image above serves the language/
+    # vision models, and a separate vLLM-Omni image serves the image generator
+    # (FLUX.1-schnell on vLLM-Omni 0.22.0, with layer-wise CPU offload so its
+    # ~24 GB transformer fits a single Arc Pro tile — ~16 GB peak, B50/B60/B70).
+    extra_images:
+      - ghcr.io/intelaidemos/vllm-omni-xpu:0.22.0
+    default_model: Qwen/Qwen3-1.7B
+    models:
+      - { id: Qwen/Qwen3-1.7B,                          licence: Apache-2.0, note: "prompt writer" }
+      - { id: Qwen/Qwen3-4B,                            licence: Apache-2.0 }
+      - { id: Qwen/Qwen3-8B,                            licence: Apache-2.0 }
+      - { id: Qwen/Qwen2.5-VL-3B-Instruct,              licence: Apache-2.0, note: "describes an uploaded photo" }
+      - { id: black-forest-labs/FLUX.1-schnell,         licence: Apache-2.0, note: "paints the artwork" }
+    inputs:  ["A scene described in one sentence", "Optionally, a photo you upload", "One of ten art styles"]
+    outputs: ["A generated image in the style you picked", "The art prompt the language model wrote"]
+    flow:
+      - { icon: "📷", label: "Your photo",        detail: "optional" }
+      - { icon: "👁️", label: "Vision model",      detail: "describes the photo" }
+      - { icon: "🧠", label: "Language model",    detail: "writes an art prompt" }
+      - { icon: "🖼️", label: "Image model",       detail: "paints the artwork" }
+    ui: ["Gradio app", "Inline notebook panel"]
+    status: ready
+
+  - id: "05"
+    title: "Voice AI Studio"
+    tagline: >-
+      A complete voice-to-voice assistant: speech in, reasoning in the middle,
+      speech out — every stage on your Intel GPU.
+    notebook: 05_Voice_AI_Studio.ipynb
+    use_case: speech
+    serving: container
+    image: vllm/vllm-openai-xpu:v0.26.0
+    default_model: Qwen/Qwen3-1.7B
+    models:
+      - { id: Qwen/Qwen3-1.7B,                    licence: Apache-2.0, note: "reasoning model" }
+      - { id: Qwen/Qwen3-4B,                      licence: Apache-2.0 }
+      - { id: Qwen/Qwen3-8B,                      licence: Apache-2.0 }
+      - { id: meta-llama/Llama-3.2-3B-Instruct,   licence: "Llama 3.2 Community" }
+      - { id: google/gemma-3-4b-it,               licence: "Gemma Terms of Use" }
+      - { id: openai/whisper-large-v3-turbo,      licence: Apache-2.0, note: "speech-to-text · on-device" }
+      - { id: microsoft/speecht5_tts,             licence: MIT,        note: "text-to-speech · on-device" }
+      - { id: microsoft/speecht5_hifigan,         licence: MIT,        note: "vocoder · on-device" }
+    inputs:  ["An audio clip you record or upload (WAV, MP3, FLAC, OGG)", "Or a typed question"]
+    outputs: ["Transcript of what was heard", "Streamed text answer", "A spoken reply you can play back"]
+    flow:
+      - { icon: "🎤", label: "Audio in",       detail: "record or upload" }
+      - { icon: "🎧", label: "Whisper",        detail: "speech → text, on the GPU" }
+      - { icon: "🧠", label: "Language model", detail: "thinks and answers, streamed" }
+      - { icon: "🔊", label: "SpeechT5",       detail: "text → speech, on the GPU" }
+      - { icon: "🗣️", label: "Spoken reply",   detail: "played back in the notebook" }
+    ui: ["Gradio app", "Inline notebook panel"]
+    status: ready
+
+  - id: "06"
+    title: "AI Code Assistant"
+    tagline: >-
+      A private, self-hosted coding assistant that generates, explains, debugs
+      and reviews code. No cloud, no code leaving the machine.
+    notebook: 06_AI_Code_Assistant.ipynb
+    use_case: developer
+    serving: container
+    image: vllm/vllm-openai-xpu:v0.26.0
+    default_model: Qwen/Qwen2.5-Coder-3B-Instruct
+    models:
+      - { id: Qwen/Qwen2.5-Coder-3B-Instruct,     licence: Apache-2.0, note: "fits B50" }
+      - { id: Qwen/Qwen2.5-Coder-7B-Instruct,     licence: Apache-2.0, note: "B60 / B70" }
+      - { id: Qwen/Qwen2.5-Coder-14B-Instruct,    licence: Apache-2.0, note: "multi-GPU" }
+      - { id: microsoft/Phi-4-mini-instruct,      licence: MIT,        note: "fits B50" }
+      - { id: mistralai/Mistral-7B-Instruct-v0.3, licence: Apache-2.0, note: "B60 / B70" }
+    inputs:  ["A description of what you want built, or code to fix", "A mode: Generate, Debug, Explain or Review"]
+    outputs: ["Code streamed back token-by-token, with an explanation"]
+    flow:
+      - { icon: "📝", label: "Your prompt",     detail: "or the code to fix" }
+      - { icon: "🐳", label: "vLLM in Docker",  detail: "OpenAI-compatible API" }
+      - { icon: "⚡", label: "Coder model",     detail: "on the Intel GPU" }
+      - { icon: "💬", label: "Streamed code",   detail: "token-by-token" }
+    ui: ["Gradio app", "Inline notebook panel"]
+    status: ready
+
+  - id: "07"
+    title: "OCR & Document Intelligence"
+    tagline: >-
+      Turn scanned pages, receipts, tables, forms and handwriting into
+      structured text, and ask questions about what the page says.
+    notebook: 07_OCR_Document_Intelligence.ipynb
+    use_case: documents
+    serving: container
+    image: vllm/vllm-openai-xpu:v0.26.0
+    default_model: Qwen/Qwen2.5-VL-7B-Instruct
+    models:
+      - { id: Qwen/Qwen2.5-VL-7B-Instruct, licence: Apache-2.0, note: "B60 / B70" }
+      - { id: Qwen/Qwen2.5-VL-3B-Instruct, licence: Apache-2.0, note: "compact · fits B50" }
+      - { id: OpenGVLab/InternVL3-8B-hf,   licence: Apache-2.0, note: "alternative document reader" }
+    inputs:  ["A document image — sample or your own upload", "A mode: general OCR, tables, receipts, handwriting, form fields, or a custom question"]
+    outputs: ["Structured text streamed as it is read", "Answers to your questions about the page"]
+    flow:
+      - { icon: "📄", label: "Document image",   detail: "sample or your upload" }
+      - { icon: "🔢", label: "Base64 encode",    detail: "sent as a data URI" }
+      - { icon: "🐳", label: "vLLM on Intel XPU",detail: "OpenAI-compatible API" }
+      - { icon: "👁️", label: "Vision-language model", detail: "reads the page" }
+      - { icon: "📑", label: "Structured text",  detail: "streamed back" }
+    ui: ["Gradio app", "Inline notebook panel"]
+    status: ready
+
+  - id: "08"
+    title: "Reasoning AI — DeepSeek-R1"
+    tagline: >-
+      Watch a reasoning model work: its private chain-of-thought streams into one
+      panel while the final answer builds in another.
+    notebook: 08_Reasoning_DeepSeek_R1.ipynb
+    use_case: reasoning
+    serving: container
+    image: intel/vllm:0.17.0-xpu
+    default_model: deepseek-ai/DeepSeek-R1-0528-Qwen3-8B
+    models:
+      - { id: deepseek-ai/DeepSeek-R1-0528-Qwen3-8B,     licence: MIT, note: "B60 / B70" }
+      - { id: deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B, licence: MIT, note: "compact · fits B50" }
+    inputs:  ["A hard question — maths, logic, planning or analysis"]
+    outputs: ["The reasoning trace, streamed live in its own panel", "The final answer in a separate panel"]
+    flow:
+      - { icon: "❓", label: "Your question",   detail: "typed in" }
+      - { icon: "🐳", label: "vLLM container",  detail: "with the reasoning parser enabled" }
+      - { icon: "📡", label: "SSE stream",      detail: "reasoning and answer split apart" }
+      - { icon: "🧠", label: "Reasoning panel", detail: "the model thinking out loud" }
+      - { icon: "✅", label: "Answer panel",    detail: "the conclusion" }
+    ui: ["Gradio app", "Inline notebook panel"]
+    status: ready
+
+  - id: "09"
+    title: "YOLO26 Vision Lab"
+    tagline: >-
+      One computer-vision model, five tasks — detect, segment, pose, oriented
+      boxes and classify — on a single Intel Arc Pro card.
+    notebook: 09_YOLO26_Vision_Lab.ipynb
+    use_case: vision
+    serving: on-device
+    image: null
+    default_model: yolo26n
+    models:
+      - { id: "yolo26n / yolo26s (+ -seg, -pose, -obb, -cls)", licence: "AGPL-3.0 (Ultralytics)", note: "downloaded on first run" }
+    inputs:  ["A sample image — two cats, a table of vegetables, an aerial harbour, or wildlife — or your own upload"]
+    outputs: ["The image annotated with boxes, masks, keypoints, oriented boxes or class labels"]
+    flow:
+      - { icon: "📷", label: "Input image",     detail: "sample or your upload" }
+      - { icon: "🔷", label: "YOLO26",          detail: "runs on the Intel GPU" }
+      - { icon: "🏷️", label: "Annotated result",detail: "boxes · masks · labels drawn back on" }
+    ui: ["Gradio app", "Inline notebook panel"]
+    status: ready
+
+  - id: "10"
+    title: "The Inspection Line — Defect Detection"
+    tagline: >-
+      A vision-language model inspects a manufactured part and returns a
+      structured QC report with a PASS / FAIL / REWORK disposition.
+    notebook: 10_Defect_Detection.ipynb
+    use_case: industrial
+    serving: container
+    image: vllm/vllm-openai-xpu:v0.26.0
+    default_model: Qwen/Qwen2.5-VL-7B-Instruct
+    models:
+      - { id: Qwen/Qwen2.5-VL-7B-Instruct, licence: Apache-2.0, note: "B60 / B70" }
+      - { id: Qwen/Qwen2-VL-2B-Instruct,   licence: Apache-2.0, note: "compact · fits B50" }
+      - { id: Qwen/Qwen3-VL-4B-Instruct,   licence: Apache-2.0, note: "fits B50" }
+      - { id: Qwen/Qwen3-VL-8B-Instruct,   licence: Apache-2.0, note: "B60 / B70" }
+      - { id: OpenGVLab/InternVL3-8B-hf,   licence: Apache-2.0, note: "B60 / B70" }
+    inputs:  ["A photo of a part — a sample surface-defect image, or your own upload"]
+    outputs: ["Defect type and location", "Severity rating and probable root cause", "A PASS / FAIL / REWORK disposition"]
+    flow:
+      - { icon: "📷", label: "Part image",      detail: "sample or your upload" }
+      - { icon: "🔢", label: "Base64 encode",   detail: "sent as a data URI" }
+      - { icon: "🐳", label: "vLLM in Docker",  detail: "vision-language model on Intel XPU" }
+      - { icon: "📡", label: "SSE stream",      detail: "token by token" }
+      - { icon: "📋", label: "QC report",       detail: "defect · severity · disposition" }
+    ui: ["Gradio app", "Inline notebook panel"]
+    status: ready
+
+  - id: "11"
+    title: "Hello World — SGLang Edition"
+    tagline: >-
+      The same first-steps demo on a different engine: SGLang with RadixAttention
+      prefix caching, in Docker, over the OpenAI-compatible API.
+    notebook: 11_Hello_World_SGLang.ipynb
+    use_case: getting-started
+    serving: container
+    image: ghcr.io/intelaidemos/sglang-xpu:0.5.6
+    default_model: meta-llama/Llama-3.2-3B-Instruct
+    models:
+      - { id: meta-llama/Llama-3.2-3B-Instruct,       licence: "Llama 3.2 Community", note: "" }
+      - { id: meta-llama/Llama-3.1-8B-Instruct,       licence: "Llama 3.1 Community" }
+      - { id: Qwen/Qwen3-4B,                          licence: Apache-2.0 }
+      - { id: Qwen/Qwen3-8B,                          licence: Apache-2.0 }
+      - { id: google/gemma-3-4b-it,                   licence: "Gemma Terms of Use" }
+      - { id: microsoft/Phi-4-mini-instruct,          licence: MIT }
+      - { id: mistralai/Mistral-7B-Instruct-v0.3,     licence: Apache-2.0 }
+      - { id: NousResearch/Hermes-3-Llama-3.1-8B,     licence: "Llama 3.1 Community" }
+      - { id: deepseek-ai/DeepSeek-R1-0528-Qwen3-8B,  licence: MIT }
+      - { id: tiiuae/Falcon3-7B-Instruct,             licence: "Falcon LLM Licence" }
+      - { id: nvidia/Llama-3.1-Nemotron-Nano-8B-v1,   licence: "NVIDIA Open Model Licence" }
+    inputs:  ["Text prompt typed in the notebook or the app"]
+    outputs: ["Answer streamed back token-by-token"]
+    flow:
+      - { icon: "📓", label: "You type a prompt",     detail: "in the notebook" }
+      - { icon: "🔌", label: "OpenAI-compatible API", detail: "/v1/chat/completions" }
+      - { icon: "🐳", label: "SGLang in Docker",      detail: "RadixAttention prefix caching" }
+      - { icon: "🎮", label: "Intel Arc Pro GPU",     detail: "runs your chosen model" }
+      - { icon: "💬", label: "Streamed answer",       detail: "Server-Sent Events, 100% local" }
+    ui: ["Interactive notebook panel"]
+    status: ready
+
+  - id: "12"
+    title: "Agent Studio — Tool-Calling"
+    tagline: >-
+      Ask in plain language; the model decides which tools to call — calculator,
+      clock, Python sandbox, knowledge search, vision — and reports back.
+    notebook: 12_Agent_Studio_Tool_Calling.ipynb
+    use_case: agents
+    serving: container
+    image: vllm/vllm-openai-xpu:v0.26.0
+    default_model: NousResearch/Hermes-3-Llama-3.1-8B
+    models:
+      - { id: NousResearch/Hermes-3-Llama-3.1-8B, licence: "Llama 3.1 Community", note: "purpose-built tool caller" }
+      - { id: Qwen/Qwen3-4B,                      licence: Apache-2.0, note: "compact · fits B50" }
+      - { id: Qwen/Qwen2-VL-2B-Instruct,          licence: Apache-2.0, note: "the vision tool" }
+    inputs:  ["A question or task in plain language", "Optionally, a file for the agent to look at"]
+    outputs: ["A trace of which tools were called and what they returned", "The final answer, streamed"]
+    flow:
+      - { icon: "📝", label: "Your prompt",      detail: "plus an optional file" }
+      - { icon: "🧠", label: "Reason & decide",  detail: "which tools to call" }
+      - { icon: "🛠️", label: "Run tools",        detail: "one or many" }
+      - { icon: "🔁", label: "Observe",          detail: "feed the results back in" }
+      - { icon: "✅", label: "Final answer",     detail: "streamed" }
+    ui: ["Gradio app", "Inline notebook panel"]
+    status: ready
+
+  - id: "13"
+    title: "AI Art Studio"
+    tagline: >-
+      One sentence becomes a finished creative concept — a language model writes
+      the brief, an image model paints it, a video model animates it.
+    notebook: 13_AI_Art_Studio.ipynb
+    use_case: creative
+    serving: on-device
+    image: null
+    default_model: Qwen/Qwen3-4B
+    models:
+      - { id: Qwen/Qwen3-4B,                                licence: Apache-2.0, note: "art director" }
+      - { id: openai/gpt-oss-20b,                           licence: Apache-2.0, note: "larger art director" }
+      - { id: black-forest-labs/FLUX.1-schnell,             licence: Apache-2.0, note: "paints the images" }
+      - { id: Wan-AI/Wan2.2-TI2V-5B-Diffusers,              licence: Apache-2.0, note: "animates a concept image" }
+    inputs:  ["One sentence describing an idea"]
+    outputs: ["Four written scene descriptions", "Four concept images", "A short animation (MP4)"]
+    flow:
+      - { icon: "💡", label: "Your idea",      detail: "one sentence of text" }
+      - { icon: "🧠", label: "Language model", detail: "writes 4 visual scene briefs" }
+      - { icon: "🎨", label: "Image model",    detail: "paints 4 concept images" }
+      - { icon: "🎬", label: "Video model",    detail: "animates them into a clip" }
+    ui: ["Inline notebook panel"]
+    status: ready
+
+  - id: "14"
+    title: "Multi-Model Orchestration"
+    tagline: >-
+      One director model writes briefs for four specialist models, which then
+      work in parallel on separate GPU tiles and get reviewed at the end.
+    notebook: 14_Multi_Model_Orchestration.ipynb
+    use_case: multimodal
+    serving: container
+    image: vllm/vllm-openai-xpu:v0.26.0
+    default_model: Qwen/Qwen3-8B
+    models:
+      - { id: Qwen/Qwen3-8B,                    licence: Apache-2.0, note: "fits one tile" }
+      - { id: Qwen/Qwen3-14B,                   licence: Apache-2.0, note: "director · needs two tiles" }
+      - { id: Qwen/Qwen3-1.7B,                  licence: Apache-2.0, note: "compact director" }
+      - { id: meta-llama/Llama-3.1-8B-Instruct, licence: "Llama 3.1 Community", note: "alternative director" }
+      - { id: openai/shap-e,                    licence: MIT, note: "3D asset" }
+      - { id: ACE-Step/acestep-v15-xl-turbo-diffusers, licence: MIT, note: "score" }
+      - { id: microsoft/speecht5_tts,           licence: MIT, note: "narration" }
+      - { id: microsoft/speecht5_hifigan,       licence: MIT, note: "vocoder" }
+    inputs:  ["A scene described in a sentence or two"]
+    outputs: ["Four briefs written by the director model", "A 3D asset, a music clip, spoken narration and a sentiment read", "The director's review of the results"]
+    flow:
+      - { icon: "✏️", label: "Scene concept",     detail: "your description" }
+      - { icon: "🎬", label: "Director model",    detail: "writes four briefs, streamed" }
+      - { icon: "⚡", label: "Four models run",   detail: "3D · music · speech · sentiment, in parallel on separate tiles" }
+      - { icon: "🎬", label: "Director's review", detail: "a second pass over the results" }
+    ui: ["Gradio app", "Inline notebook panel"]
+    status: ready
+
+  - id: "15"
+    title: "The Imaging Center — Radiology Assistant"
+    tagline: >-
+      A vision-language model reads a medical image and writes a structured
+      report — findings, impression, and follow-up questions you can ask.
+    notebook: 15_Medical_Image_Analysis.ipynb
+    use_case: vision
+    serving: container
+    image: intel/vllm:0.17.0-xpu
+    default_model: OpenGVLab/InternVL3-8B-hf
+    models:
+      - { id: OpenGVLab/InternVL3-8B-hf,   licence: Apache-2.0, note: "B60 / B70" }
+      - { id: OpenGVLab/InternVL3-2B-hf,   licence: Apache-2.0, note: "compact · fits B50" }
+      - { id: Qwen/Qwen2.5-VL-7B-Instruct, licence: Apache-2.0, note: "alternative reader" }
+      - { id: OpenGVLab/InternVL3-38B,     licence: Apache-2.0, note: "maximum detail · multi-GPU" }
+    inputs:  ["A medical image — one of five public de-identified samples (chest X-ray, brain MRI, hand X-ray, dermoscopy, fundoscopy) or your own upload"]
+    outputs: ["A structured report: findings and impression", "Comparison across two studies", "Multi-turn follow-up answers"]
+    flow:
+      - { icon: "🖼️", label: "Medical image",     detail: "sample or your own" }
+      - { icon: "🐳", label: "vLLM container",    detail: "InternVL3 on Intel XPU" }
+      - { icon: "📡", label: "SSE stream",        detail: "token-by-token" }
+      - { icon: "📋", label: "Structured report", detail: "findings + impression" }
+    ui: ["Gradio app", "Inline notebook panel"]
+    notice: >-
+      For education and demonstration only — not a medical device and not for
+      clinical use. The sample images are public, de-identified and openly
+      licensed; see the notebook for per-image attribution.
+    status: ready-for-review
+
+  - id: "16"
+    title: "The Smart Shelf — Product Recognition"
+    tagline: >-
+      Point the model at a product photo and get an identification, feature
+      list, a price estimate and cross-sell recommendations.
+    notebook: 16_Product_Recognition.ipynb
+    use_case: retail
+    serving: on-device
+    image: null
+    default_model: OpenGVLab/InternVL3-2B-hf
+    models:
+      - { id: OpenGVLab/InternVL3-2B-hf,   licence: Apache-2.0, note: "fits B50" }
+      - { id: OpenGVLab/InternVL3-8B-hf,   licence: Apache-2.0, note: "B60 / B70" }
+      - { id: Qwen/Qwen2.5-VL-7B-Instruct, licence: Apache-2.0, note: "alternative reader" }
+      - { id: OpenGVLab/InternVL3-38B,     licence: Apache-2.0, note: "maximum detail · multi-GPU" }
+    inputs:  ["A product photo — a sample from eight categories, or your own upload"]
+    outputs: ["Product identification and category", "Extracted features and a price estimate", "Cross-sell recommendations"]
+    flow:
+      - { icon: "🖼️", label: "Product photo", detail: "sample or your own" }
+      - { icon: "⚡", label: "InternVL3",     detail: "PyTorch on the Intel GPU, on-device" }
+      - { icon: "📡", label: "Live stream",   detail: "token-by-token" }
+      - { icon: "🛍️", label: "Product card",  detail: "ID · features · price · recommendations" }
+    ui: ["Gradio app", "Inline notebook panel"]
+    status: ready
+
+# Catalog groupings, in the order they appear in the generated catalog.
+groups:
+  - { key: getting-started, title: "Start here",                    blurb: "First contact with model serving on an Intel GPU. Begin with one of these." }
+  - { key: documents,       title: "Documents & knowledge",         blurb: "Read PDFs, scans, receipts, tables and forms; ask questions and get cited answers." }
+  - { key: vision,          title: "Image understanding",           blurb: "Vision-language models that look at an image and describe, report or diagnose." }
+  - { key: industrial,      title: "Industrial & quality",          blurb: "Inspection and quality-control workflows with structured, auditable output." }
+  - { key: retail,          title: "Retail",                        blurb: "Product recognition and recommendation from a photograph." }
+  - { key: developer,       title: "Developer productivity",        blurb: "A coding assistant that runs entirely on your own hardware." }
+  - { key: reasoning,       title: "Reasoning",                     blurb: "Models that show their working before they answer." }
+  - { key: agents,          title: "Agents & tool use",             blurb: "Models that decide which tools to call, then call them." }
+  - { key: speech,          title: "Speech",                        blurb: "Speech in, speech out, with reasoning in between." }
+  - { key: creative,        title: "Creative & media",              blurb: "Text to image to video, and multi-model creative pipelines." }
+  - { key: multimodal,      title: "Multimodal & orchestration",    blurb: "Several modalities, or several models, working together." }

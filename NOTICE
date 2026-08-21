@@ -1,0 +1,123 @@
+Third-party notices
+===================
+
+The notebooks in this repository are licensed under Apache-2.0 (see LICENSE).
+They do not bundle any model weights or datasets. Each notebook downloads what
+it needs at run time, directly from the upstream source, under that source's own
+licence.
+
+Those licences are not all alike. Some require you to accept terms on the model
+page before you can download them (for example, the Llama and Gemma models).
+Check the licence of any model you intend to use against your intended use.
+
+Each demo's page lists every model it can run, with its licence.
+docs/CATALOG.md lists them all in one table.
+
+
+Models
+------
+
+Apache-2.0
+  Qwen/Qwen3-1.7B, Qwen3-4B, Qwen3-8B, Qwen3-14B                    Alibaba Cloud
+  Qwen/Qwen2.5-Coder-3B / 7B / 14B-Instruct                         Alibaba Cloud
+  Qwen/Qwen2-VL-2B-Instruct, Qwen2.5-VL-3B / 7B-Instruct            Alibaba Cloud
+  Qwen/Qwen3-VL-4B / 8B-Instruct                                    Alibaba Cloud
+  OpenGVLab/InternVL3-2B-hf, InternVL3-8B-hf, InternVL3-38B         OpenGVLab
+  mistralai/Mistral-7B-Instruct-v0.3                                Mistral AI
+  openai/whisper-large-v3-turbo                                     OpenAI
+  openai/gpt-oss-20b                                                OpenAI
+  sentence-transformers/all-MiniLM-L6-v2                            Sentence-Transformers
+  black-forest-labs/FLUX.1-schnell                                  Black Forest Labs
+  Wan-AI/Wan2.2-TI2V-5B-Diffusers                                   Alibaba (Wan-AI)
+
+MIT
+  microsoft/Phi-4-mini-instruct                                     Microsoft
+  microsoft/speecht5_tts, microsoft/speecht5_hifigan                Microsoft
+  deepseek-ai/DeepSeek-R1-0528-Qwen3-8B                             DeepSeek
+  deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B                         DeepSeek
+  openai/shap-e                                                     OpenAI
+  ACE-Step/acestep-v15-xl-turbo-diffusers                           ACE Studio & StepFun
+
+Llama Community Licence  (acceptance required on the model page)
+  meta-llama/Llama-3.2-3B-Instruct                                  Meta
+  meta-llama/Llama-3.1-8B-Instruct                                  Meta
+  NousResearch/Hermes-3-Llama-3.1-8B                                Nous Research
+
+Gemma Terms of Use  (acceptance required on the model page)
+  google/gemma-3-4b-it                                              Google
+  google/gemma-4-E2B-it, gemma-4-E4B-it                             Google
+  google/gemma-4-26B-A4B-it, gemma-4-31B-it                         Google
+
+NVIDIA Open Model Licence
+  nvidia/Llama-3.1-Nemotron-Nano-8B-v1                              NVIDIA
+
+Falcon LLM Licence
+  tiiuae/Falcon3-7B-Instruct                                        TII (UAE)
+
+AGPL-3.0
+  Ultralytics YOLO26 checkpoints (yolo26n / yolo26s and task variants)
+                                                                    Ultralytics
+  Note: AGPL-3.0 has obligations for distributed and network-served use.
+  Ultralytics also offers a commercial licence.
+
+
+Datasets and sample inputs
+--------------------------
+
+No sample data is redistributed in this repository. Samples are fetched at run
+time from their public source, and every demo also accepts your own input.
+
+  COCO val2017 images (demo 09)          CC BY 4.0 (annotations); images
+                                         individually licensed by their authors.
+                                         From http://images.cocodataset.org/val2017/
+                                         https://cocodataset.org/#termsofuse
+  Ultralytics sample images (demo 09)    AGPL-3.0 (Ultralytics). From
+                                         https://ultralytics.com/images/ (e.g.
+                                         boats.jpg) and the sample assets bundled
+                                         in the Ultralytics PyPI package.
+  NIST AI Risk Management Framework      Public domain (U.S. Government work).
+    (AI RMF 1.0, NIST AI 100-1) (demo 03) https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf
+  Magnetic tile surface defect images    Research dataset, from: Huang, Qiu &
+    (demo 10)                            Yuan, "Surface defect saliency of
+                                         magnetic tile", The Visual Computer, 2020
+  Wikimedia Commons medical images       Public domain / CC0 / CC BY / CC BY-SA,
+    (demo 15)                            per image; de-identified. Attribution
+                                         for each image is in the notebook.
+  Matthijs/cmu-arctic-xvectors (05, 14)  Speaker-embedding vectors derived from
+                                         the CMU ARCTIC corpus (BSD-like)
+
+Where a sample cannot be reached — offline, or behind a restrictive proxy — the
+demo falls back to a clearly labelled generated placeholder, or asks you to
+supply your own input.
+
+
+Serving engines and container images
+------------------------------------
+
+  vLLM                    Apache-2.0    https://github.com/vllm-project/vllm
+  vLLM-Omni (XPU image)   Apache-2.0    https://github.com/vllm-project/vllm
+    Note: used by demo 04 as a second container to serve the image-generation
+    model; the image is pulled from its published registry.
+  SGLang                  Apache-2.0    https://github.com/sgl-project/sglang
+  PyTorch (XPU build)     BSD-3-Clause  https://pytorch.org
+
+Container images are pulled from their published registries. Each demo is pinned
+to the image version it was verified against; the versions differ between demos
+deliberately.
+
+
+Python packages
+---------------
+
+Installed from PyPI at run time under their own licences, including: PyTorch,
+Transformers, Diffusers, Accelerate, Gradio, ipywidgets, ChromaDB,
+sentence-transformers, Ultralytics, librosa, soundfile, imageio, Pillow,
+requests. See each project for its licence.
+
+
+Trademarks
+----------
+
+Intel, the Intel logo, Arc and other Intel marks are trademarks of Intel
+Corporation or its subsidiaries. Other names and brands are the property of
+their respective owners.

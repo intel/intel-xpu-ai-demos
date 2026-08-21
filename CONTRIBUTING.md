@@ -2,7 +2,7 @@
 
 ### License
 
-<PROJECT NAME> is licensed under the terms in [LICENSE]<link to license file in repo>. By contributing to the project, you agree to the license and copyright terms therein and release your contribution under these terms.
+Intel XPU AI Demos is licensed under the terms in [LICENSE](LICENSE) (Apache License 2.0). By contributing to the project, you agree to the license and copyright terms therein and release your contribution under these terms.
 
 ### Sign your work
 
@@ -55,3 +55,7 @@ Use your real name (sorry, no pseudonyms or anonymous contributions.)
 
 If you set your `user.name` and `user.email` git configs, you can sign your
 commit automatically with `git commit -s`.
+
+### Adding a demo
+
+For repository-specific guidance on adding a new demo notebook — the directory layout, the `demos/manifest.yml` entry, and the docs and checks to run — see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
