@@ -158,6 +158,11 @@ All demos follow the same shape, so once you have run one you can read any of th
 
 ---
 
+## Contributors
+[@akashdhamasia12](https://github.com/akashdhamasia12), [@YuningQiu](https://github.com/YuningQiu), [@ctao456](https://github.com/ctao456), [@yogit2020](https://github.com/yogit2020), [@GopeshKh](https://github.com/GopeshKh), [@gilliean](https://github.com/gilliean), [@ahmedintel](https://github.com/ahmedintel), [@mins2022](https://github.com/mins2022), [@jooncho1](https://github.com/jooncho1), [@258SusanLiu](https://github.com/258SusanLiu), [@vvravi1](https://github.com/vvravi1), [@dunniie](https://github.com/dunniie), [@zhiqitao-intel](https://github.com/zhiqitao-intel), [@rdower](https://github.com/rdower)
+
+---
+
 ## Disclaimer
 
 These demos are provided for **evaluation, validation, demonstration and educational purposes only**. They are sample code intended to show how AI models can run on Intel® Arc™ Pro GPUs. They are **not** production-ready software, **not** a supported product or offering, and **not** intended for use in production, clinical, safety-critical, or other decision-making systems.
