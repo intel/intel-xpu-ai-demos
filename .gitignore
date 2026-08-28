@@ -5,6 +5,7 @@ __pycache__/
 
 # Output written by the demos as they run
 *_artifacts/
+demo_output_concept/
 yolo26_results/
 .gradio/
 gradio_cached_examples/

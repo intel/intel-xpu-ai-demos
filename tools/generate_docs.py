@@ -33,6 +33,19 @@ GENERATED_NOTE = (
     "Edit the manifest, then re-run the generator. -->"
 )
 
+# Landing-page demo order: highest value proposition first, and the order the
+# demos appear in within their group. Every demo id must be listed here.
+VALUE_ORDER = ["02", "11", "01", "14", "12", "08", "06",
+               "03", "07", "04", "13", "05", "09", "15", "10", "16"]
+
+# The team behind the project, credited on the landing page (GitHub handles,
+# in the order supplied). Rendered as linked @handles.
+CONTRIBUTORS = [
+    "akashdhamasia12", "YuningQiu", "ctao456", "yogit2020", "GopeshKh",
+    "gilliean", "ahmedintel", "mins2022", "jooncho1", "258SusanLiu",
+    "vvravi1", "dunniie", "zhiqitao-intel", "rdower", "RamaKaramsetty",
+]
+
 # ------------------------------------------------------------- disclaimer ----
 # The deliverable is source code — Jupyter notebooks the user runs on their own
 # machine. This notice sets that expectation: evaluation/validation use, "as is",
@@ -96,8 +109,8 @@ def disclaimer_body(link_prefix: str = "") -> str:
 # ------------------------------------------------------------ responsible AI ----
 # Responsible-use guidance for a project that generates content and includes agentic
 # and interactive demos. Adapted from Intel's Responsible AI BKMs (Generative AI,
-# Agentic AI, reference-model and human-rights guidance) reviewed for this project
-# (RAI #27945, assessed low-risk). Written to RESPONSIBLE_AI.md; the README carries a
+# Agentic AI, reference-model and human-rights guidance) reviewed for this project.
+# Written to RESPONSIBLE_AI.md; the README carries a
 # short summary plus the human-rights statement so it is visible on the landing page.
 
 def responsible_ai_body() -> str:
@@ -303,6 +316,21 @@ def render_root_readme(man: dict) -> str:
     demos = man["demos"]
     by_key = {g["key"]: g for g in man["groups"]}
 
+    # Badges: static shields.io chips in the Intel palette. Counts are derived so
+    # they stay correct as the manifest grows. Parentheses and spaces are
+    # URL-encoded so the Markdown image link parses cleanly on GitHub.
+    n_models = len({m["id"] for d in demos for m in d["models"]})
+    badges = "\n".join([
+        f"[![Licence](https://img.shields.io/badge/licence-Apache%202.0-0071c5)](LICENSE)"
+        f" ![Demos](https://img.shields.io/badge/demos-{len(demos)}-00aeef)"
+        f" ![Models](https://img.shields.io/badge/models-{n_models}-00aeef)"
+        f" ![Intel Arc Pro](https://img.shields.io/badge/Intel%20Arc%20Pro-B50%2FB60%2FB70-0071c5)",
+        "",
+        f"![PyTorch](https://img.shields.io/badge/PyTorch%20%28XPU%29-ee4c2c?logo=pytorch&logoColor=white)"
+        f" ![vLLM](https://img.shields.io/badge/vLLM-0071c5)"
+        f" ![SGLang](https://img.shields.io/badge/SGLang-6c47ff)",
+    ])
+
     parts: list[str] = [
         GENERATED_NOTE,
         "",
@@ -310,9 +338,11 @@ def render_root_readme(man: dict) -> str:
         "",
         "# AI Demos for Intel® Arc™ Pro GPUs",
         "",
+        badges,
+        "",
         f"**{len(demos)} self-contained Jupyter notebooks.** Open one, choose *Run All*,"
         " and a complete AI application builds itself on your own GPU —",
-        "no cloud account, no data leaving the machine.",
+        "no cloud account, and the model runs on your own hardware.",
         "",
         "Each demo checks your environment, installs what it needs, starts the model,"
         " and opens an interactive app.",
@@ -326,7 +356,7 @@ def render_root_readme(man: dict) -> str:
         "## Quick start",
         "",
         "```bash",
-        "git clone <repository-url>",
+        "git clone https://github.com/intel/intel-xpu-ai-demos.git",
         "cd intel-xpu-ai-demos",
         "python -m pip install -r requirements.txt   # JupyterLab, if you don't have it",
         "jupyter lab",
@@ -350,13 +380,21 @@ def render_root_readme(man: dict) -> str:
         members = [d for d in demos if d["use_case"] == group["key"]]
         if not members:
             continue
-        parts += [f"### {group['title']}", "", f"*{group['blurb']}*", ""]
+        # Order within the group by value proposition, not by demo number. The
+        # number stays in the link/path (demos/02_hello_world_vllm/), just not in
+        # the visible text — it read as "out of order" once demos are grouped.
+        members.sort(key=lambda d: VALUE_ORDER.index(d["id"]))
+        parts += [f"### {group['emoji']} {group['title']}", "", f"*{group['blurb']}*", ""]
         parts += ["| Demo | What it does | Runs on |", "|------|--------------|---------|"]
         for d in members:
-            where = "Docker" if d["serving"] == "container" else "On-device"
+            if d["serving"] == "container":
+                engine = "SGLang" if "sglang" in d["image"].lower() else "vLLM"
+                where = f"{engine} in Docker"
+            else:
+                where = "PyTorch on-device"
             tagline = " ".join(d["tagline"].split())
             parts.append(
-                f"| **[{d['id']} · {d['title']}](demos/{slug(d)}/)** | {tagline} | {where} |"
+                f"| **[{d['emoji']} {d['title']}](demos/{slug(d)}/)** | {tagline} | {where} |"
             )
         parts.append("")
 
@@ -382,8 +420,8 @@ def render_root_readme(man: dict) -> str:
         " also open a full-screen app you can share with a colleague. |",
         "| **Bring your own input** | Every demo accepts your own file, image, audio or"
         " text alongside the samples. |",
-        "| **Yours to keep running** | Models are served locally. Nothing is sent"
-        " anywhere, and a cleanup cell releases the GPU when you are done. |",
+        "| **Yours to keep running** | Models are served locally on your own GPU. Nothing"
+        " is sent to a cloud service, and a cleanup cell releases the GPU when you are done. |",
         "",
         "---",
         "",
@@ -394,7 +432,8 @@ def render_root_readme(man: dict) -> str:
         "| [docs/SETUP.md](docs/SETUP.md) | Driver, Docker and Python setup, start to finish |",
         "| [docs/CATALOG.md](docs/CATALOG.md) | Every demo, model and container image in one table |",
         "| [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | The problems people actually hit, and their fixes |",
-        "| [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) | How to add a demo |",
+        "| [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) | How to add a demo, and how releases work |",
+        "| [CHANGELOG.md](CHANGELOG.md) | What changed in each release |",
         "| [NOTICE](NOTICE) | Third-party models, datasets and their licences |",
         "| [DISCLAIMER.md](DISCLAIMER.md) | Terms of use — evaluation only, provided \"as is\" |",
         "| [RESPONSIBLE_AI.md](RESPONSIBLE_AI.md) | Responsible use — GenAI &amp; agentic best practices, human-rights notice |",
@@ -417,6 +456,12 @@ def render_root_readme(man: dict) -> str:
         " Intel's products and software are intended only to be used in applications that"
         " do not cause or contribute to a violation of an internationally recognized human"
         " right. Report any potentially inappropriate use to responsible-ai@intel.com.",
+        "",
+        "## Contributors",
+        "",
+        "Built by the Intel XPU AI demos team:",
+        "",
+        " · ".join(f"[@{h}](https://github.com/{h})" for h in CONTRIBUTORS),
         "",
         "## Licence",
         "",

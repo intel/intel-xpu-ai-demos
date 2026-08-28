@@ -112,3 +112,19 @@ succeeds.
   point at the right step.
 - Write for someone who has not used the hardware before. Say what a step does,
   why it matters, and what they should expect to see.
+
+## Versioning and releases
+
+Releases are tracked with Git tags and GitHub Releases, and summarised in
+[`CHANGELOG.md`](../CHANGELOG.md). The project follows
+[Semantic Versioning](https://semver.org/) — `vMAJOR.MINOR.PATCH`:
+
+- **MAJOR** — a change to how the demos run across the board (for example a
+  repository-wide vLLM, SGLang or PyTorch upgrade), or removing a demo.
+- **MINOR** — new demos or new capabilities, added compatibly.
+- **PATCH** — fixes and documentation improvements.
+
+To cut a release: move the `Unreleased` notes in `CHANGELOG.md` under a new
+version heading with the date, tag that commit (`git tag -a vX.Y.Z -m "…"`,
+pushed with `git push origin vX.Y.Z`), and publish a GitHub Release from the tag
+with the same notes.

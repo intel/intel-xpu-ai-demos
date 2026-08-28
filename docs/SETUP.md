@@ -20,7 +20,7 @@ You need this once. After it, every demo in the repository runs with **Run All**
 | **GPU** | An Intel® Arc™ Pro **B50** (16 GB), **B60** (24 GB) or **B70** (32 GB). One card is enough for most demos; a few can spread across several. |
 | **Operating system** | Ubuntu Desktop 24.04, 25.10 or 26.04. Other recent Linux distributions generally work. |
 | **Docker** | Installed and runnable by your own user account. Most demos serve the model in a container. |
-| **Python** | 3.10 or newer, with `pip`. |
+| **Python** | Validated on 3.10–3.13, with `pip`. |
 | **Disk** | 60 GB free is comfortable. Model weights are large and are cached after the first download. |
 | **Internet** | For the first run only, to download the model and container image. Both are cached, so later runs work offline. |
 
@@ -65,7 +65,7 @@ docker run --rm hello-world
 ## 3. Get the notebooks and start JupyterLab
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/intel/intel-xpu-ai-demos.git
 cd intel-xpu-ai-demos
 python -m pip install -r requirements.txt
 jupyter lab

@@ -10,18 +10,18 @@ All 16 demos, with the model each one selects by default and how it is served.
 | 02 | [Hello World — vLLM Edition](../demos/02_hello_world_vllm/) | Start here | `vllm/vllm-openai-xpu:v0.26.0` | `meta-llama/Llama-3.2-3B-Instruct` |
 | 03 | [RAG Document Chatbot](../demos/03_rag_document_chatbot/) | Documents & knowledge | `vllm/vllm-openai-xpu:v0.26.0` | `Qwen/Qwen3-4B` |
 | 04 | [AI Photo Booth](../demos/04_ai_photo_booth/) | Creative & media | `vllm/vllm-openai-xpu:v0.26.0` | `Qwen/Qwen3-1.7B` |
-| 05 | [Voice AI Studio](../demos/05_voice_ai_studio/) | Speech | `vllm/vllm-openai-xpu:v0.26.0` | `Qwen/Qwen3-1.7B` |
-| 06 | [AI Code Assistant](../demos/06_ai_code_assistant/) | Developer productivity | `vllm/vllm-openai-xpu:v0.26.0` | `Qwen/Qwen2.5-Coder-3B-Instruct` |
+| 05 | [Voice AI Studio](../demos/05_voice_ai_studio/) | Creative & media | `vllm/vllm-openai-xpu:v0.26.0` | `Qwen/Qwen3-1.7B` |
+| 06 | [AI Code Assistant](../demos/06_ai_code_assistant/) | Agents, reasoning & code | `vllm/vllm-openai-xpu:v0.26.0` | `Qwen/Qwen2.5-Coder-3B-Instruct` |
 | 07 | [OCR & Document Intelligence](../demos/07_ocr_document_intelligence/) | Documents & knowledge | `vllm/vllm-openai-xpu:v0.26.0` | `Qwen/Qwen2.5-VL-7B-Instruct` |
-| 08 | [Reasoning AI — DeepSeek-R1](../demos/08_reasoning_deepseek_r1/) | Reasoning | `intel/vllm:0.17.0-xpu` | `deepseek-ai/DeepSeek-R1-0528-Qwen3-8B` |
-| 09 | [YOLO26 Vision Lab](../demos/09_yolo26_vision_lab/) | Image understanding | on-device | `yolo26n` |
-| 10 | [The Inspection Line — Defect Detection](../demos/10_defect_detection/) | Industrial & quality | `vllm/vllm-openai-xpu:v0.26.0` | `Qwen/Qwen2.5-VL-7B-Instruct` |
+| 08 | [Reasoning AI — DeepSeek-R1](../demos/08_reasoning_deepseek_r1/) | Agents, reasoning & code | `intel/vllm:0.17.0-xpu` | `deepseek-ai/DeepSeek-R1-0528-Qwen3-8B` |
+| 09 | [YOLO26 Vision Lab](../demos/09_yolo26_vision_lab/) | Vision & industry | on-device | `yolo26n` |
+| 10 | [The Inspection Line — Defect Detection](../demos/10_defect_detection/) | Vision & industry | `vllm/vllm-openai-xpu:v0.26.0` | `Qwen/Qwen2.5-VL-7B-Instruct` |
 | 11 | [Hello World — SGLang Edition](../demos/11_hello_world_sglang/) | Start here | `ghcr.io/intelaidemos/sglang-xpu:0.5.6` | `meta-llama/Llama-3.2-3B-Instruct` |
-| 12 | [Agent Studio — Tool-Calling](../demos/12_agent_studio_tool_calling/) | Agents & tool use | `vllm/vllm-openai-xpu:v0.26.0` | `NousResearch/Hermes-3-Llama-3.1-8B` |
+| 12 | [Agent Studio — Tool-Calling](../demos/12_agent_studio_tool_calling/) | Agents, reasoning & code | `vllm/vllm-openai-xpu:v0.26.0` | `NousResearch/Hermes-3-Llama-3.1-8B` |
 | 13 | [AI Art Studio](../demos/13_ai_art_studio/) | Creative & media | on-device | `Qwen/Qwen3-4B` |
 | 14 | [Multi-Model Orchestration](../demos/14_multi_model_orchestration/) | Multimodal & orchestration | `vllm/vllm-openai-xpu:v0.26.0` | `Qwen/Qwen3-8B` |
-| 15 | [The Imaging Center — Radiology Assistant](../demos/15_medical_image_analysis/) | Image understanding | `intel/vllm:0.17.0-xpu` | `OpenGVLab/InternVL3-8B-hf` |
-| 16 | [The Smart Shelf — Product Recognition](../demos/16_product_recognition/) | Retail | on-device | `OpenGVLab/InternVL3-2B-hf` |
+| 15 | [The Imaging Center — Radiology Assistant](../demos/15_medical_image_analysis/) | Vision & industry | `intel/vllm:0.17.0-xpu` | `OpenGVLab/InternVL3-8B-hf` |
+| 16 | [The Smart Shelf — Product Recognition](../demos/16_product_recognition/) | Vision & industry | on-device | `OpenGVLab/InternVL3-2B-hf` |
 
 ## Container images
 

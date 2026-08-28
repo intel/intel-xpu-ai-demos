@@ -292,7 +292,7 @@ def check_manifest(rep: Report) -> None:
 def check_repo_files(rep: Report) -> None:
     """The files a customer expects to find must exist and be non-empty."""
     for name in ("README.md", "LICENSE", "NOTICE", "DISCLAIMER.md",
-                 "SECURITY.md", "requirements.txt",
+                 "SECURITY.md", "requirements.txt", "CHANGELOG.md",
                  "docs/SETUP.md", "docs/CATALOG.md", "docs/TROUBLESHOOTING.md",
                  "docs/CONTRIBUTING.md"):
         p = ROOT / name

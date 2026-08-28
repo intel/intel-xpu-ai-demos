@@ -4,8 +4,12 @@
 
 # AI Demos for Intel® Arc™ Pro GPUs
 
+[![Licence](https://img.shields.io/badge/licence-Apache%202.0-0071c5)](LICENSE) ![Demos](https://img.shields.io/badge/demos-16-00aeef) ![Models](https://img.shields.io/badge/models-39-00aeef) ![Intel Arc Pro](https://img.shields.io/badge/Intel%20Arc%20Pro-B50%2FB60%2FB70-0071c5)
+
+![PyTorch](https://img.shields.io/badge/PyTorch%20%28XPU%29-ee4c2c?logo=pytorch&logoColor=white) ![vLLM](https://img.shields.io/badge/vLLM-0071c5) ![SGLang](https://img.shields.io/badge/SGLang-6c47ff)
+
 **16 self-contained Jupyter notebooks.** Open one, choose *Run All*, and a complete AI application builds itself on your own GPU —
-no cloud account, no data leaving the machine.
+no cloud account, and the model runs on your own hardware.
 
 Each demo checks your environment, installs what it needs, starts the model, and opens an interactive app.
 
@@ -19,7 +23,7 @@ Each demo checks your environment, installs what it needs, starts the model, and
 ## Quick start
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/intel/intel-xpu-ai-demos.git
 cd intel-xpu-ai-demos
 python -m pip install -r requirements.txt   # JupyterLab, if you don't have it
 jupyter lab
@@ -33,98 +37,63 @@ Then open any demo's notebook and choose **Run All**. New to this? Start with [H
 
 ## The demos
 
-### Start here
+### 🚀 Start here
 
-*First contact with model serving on an Intel GPU. Begin with one of these.*
+*First contact with model serving on an Intel GPU — begin with one of these.*
 
 | Demo | What it does | Runs on |
 |------|--------------|---------|
-| **[02 · Hello World — vLLM Edition](demos/02_hello_world_vllm/)** | The simplest way to see production AI serving on an Intel GPU: launch vLLM in Docker, then chat with a live model over the OpenAI-compatible API. | Docker |
-| **[11 · Hello World — SGLang Edition](demos/11_hello_world_sglang/)** | The same first-steps demo on a different engine: SGLang with RadixAttention prefix caching, in Docker, over the OpenAI-compatible API. | Docker |
+| **[⚡ Hello World — vLLM Edition](demos/02_hello_world_vllm/)** | The simplest way to see production AI serving on an Intel GPU: launch vLLM in Docker, then chat with a live model over the OpenAI-compatible API. | vLLM in Docker |
+| **[🐉 Hello World — SGLang Edition](demos/11_hello_world_sglang/)** | The same first-steps demo on a different engine: SGLang with RadixAttention prefix caching, in Docker, over the OpenAI-compatible API. | SGLang in Docker |
 
-### Documents & knowledge
+### 🧩 Multimodal & orchestration
+
+*Several modalities, or several models, working together in one pipeline.*
+
+| Demo | What it does | Runs on |
+|------|--------------|---------|
+| **[💎 AI Studio with Gemma 4](demos/01_gemma4_multimodal_studio/)** | Run Google's Gemma 4 multimodal models on Intel GPUs — text, images, documents, OCR, charts, screenshots, audio and video in one notebook. | vLLM in Docker |
+| **[🎬 Multi-Model Orchestration](demos/14_multi_model_orchestration/)** | One director model writes briefs for four specialist models, which then work in parallel on separate GPU tiles and get reviewed at the end. | vLLM in Docker |
+
+### 🤖 Agents, reasoning & code
+
+*Language models that reason step by step, call tools, and write code.*
+
+| Demo | What it does | Runs on |
+|------|--------------|---------|
+| **[🛠️ Agent Studio — Tool-Calling](demos/12_agent_studio_tool_calling/)** | Ask in plain language; the model decides which tools to call — calculator, clock, Python sandbox, knowledge search, vision — and reports back. | vLLM in Docker |
+| **[🧠 Reasoning AI — DeepSeek-R1](demos/08_reasoning_deepseek_r1/)** | Watch a reasoning model work: its private chain-of-thought streams into one panel while the final answer builds in another. | vLLM in Docker |
+| **[💻 AI Code Assistant](demos/06_ai_code_assistant/)** | A private, self-hosted coding assistant that generates, explains, debugs and reviews code. No cloud, no code leaving the machine. | vLLM in Docker |
+
+### 📚 Documents & knowledge
 
 *Read PDFs, scans, receipts, tables and forms; ask questions and get cited answers.*
 
 | Demo | What it does | Runs on |
 |------|--------------|---------|
-| **[03 · RAG Document Chatbot](demos/03_rag_document_chatbot/)** | Ask questions about your own PDFs. The notebook chunks and embeds the document, retrieves the passages that matter, and answers with citations. | Docker |
-| **[07 · OCR & Document Intelligence](demos/07_ocr_document_intelligence/)** | Turn scanned pages, receipts, tables, forms and handwriting into structured text, and ask questions about what the page says. | Docker |
+| **[📄 RAG Document Chatbot](demos/03_rag_document_chatbot/)** | Ask questions about your own PDFs. The notebook chunks and embeds the document, retrieves the passages that matter, and answers with citations. | vLLM in Docker |
+| **[📋 OCR & Document Intelligence](demos/07_ocr_document_intelligence/)** | Turn scanned pages, receipts, tables, forms and handwriting into structured text, and ask questions about what the page says. | vLLM in Docker |
 
-### Image understanding
+### 🎨 Creative & media
 
-*Vision-language models that look at an image and describe, report or diagnose.*
-
-| Demo | What it does | Runs on |
-|------|--------------|---------|
-| **[09 · YOLO26 Vision Lab](demos/09_yolo26_vision_lab/)** | One computer-vision model, five tasks — detect, segment, pose, oriented boxes and classify — on a single Intel Arc Pro card. | On-device |
-| **[15 · The Imaging Center — Radiology Assistant](demos/15_medical_image_analysis/)** | A vision-language model reads a medical image and writes a structured report — findings, impression, and follow-up questions you can ask. | Docker |
-
-### Industrial & quality
-
-*Inspection and quality-control workflows with structured, auditable output.*
+*Turn a prompt into images, video, music and speech — the generative demos.*
 
 | Demo | What it does | Runs on |
 |------|--------------|---------|
-| **[10 · The Inspection Line — Defect Detection](demos/10_defect_detection/)** | A vision-language model inspects a manufactured part and returns a structured QC report with a PASS / FAIL / REWORK disposition. | Docker |
+| **[📸 AI Photo Booth](demos/04_ai_photo_booth/)** | Turn an idea or a photo into artwork in ten styles — a vision model, a language model and an image model working together on one Intel GPU. | vLLM in Docker |
+| **[🖌️ AI Art Studio](demos/13_ai_art_studio/)** | One sentence becomes a finished creative concept — a language model writes the brief, an image model paints it, a video model animates it. | PyTorch on-device |
+| **[🎙️ Voice AI Studio](demos/05_voice_ai_studio/)** | A complete voice-to-voice assistant: speech in, reasoning in the middle, speech out — every stage on your Intel GPU. | vLLM in Docker |
 
-### Retail
+### 👁️ Vision & industry
 
-*Product recognition and recommendation from a photograph.*
-
-| Demo | What it does | Runs on |
-|------|--------------|---------|
-| **[16 · The Smart Shelf — Product Recognition](demos/16_product_recognition/)** | Point the model at a product photo and get an identification, feature list, a price estimate and cross-sell recommendations. | On-device |
-
-### Developer productivity
-
-*A coding assistant that runs entirely on your own hardware.*
+*Vision-language models that inspect an image and describe, report, diagnose or grade it.*
 
 | Demo | What it does | Runs on |
 |------|--------------|---------|
-| **[06 · AI Code Assistant](demos/06_ai_code_assistant/)** | A private, self-hosted coding assistant that generates, explains, debugs and reviews code. No cloud, no code leaving the machine. | Docker |
-
-### Reasoning
-
-*Models that show their working before they answer.*
-
-| Demo | What it does | Runs on |
-|------|--------------|---------|
-| **[08 · Reasoning AI — DeepSeek-R1](demos/08_reasoning_deepseek_r1/)** | Watch a reasoning model work: its private chain-of-thought streams into one panel while the final answer builds in another. | Docker |
-
-### Agents & tool use
-
-*Models that decide which tools to call, then call them.*
-
-| Demo | What it does | Runs on |
-|------|--------------|---------|
-| **[12 · Agent Studio — Tool-Calling](demos/12_agent_studio_tool_calling/)** | Ask in plain language; the model decides which tools to call — calculator, clock, Python sandbox, knowledge search, vision — and reports back. | Docker |
-
-### Speech
-
-*Speech in, speech out, with reasoning in between.*
-
-| Demo | What it does | Runs on |
-|------|--------------|---------|
-| **[05 · Voice AI Studio](demos/05_voice_ai_studio/)** | A complete voice-to-voice assistant: speech in, reasoning in the middle, speech out — every stage on your Intel GPU. | Docker |
-
-### Creative & media
-
-*Text to image to video, and multi-model creative pipelines.*
-
-| Demo | What it does | Runs on |
-|------|--------------|---------|
-| **[04 · AI Photo Booth](demos/04_ai_photo_booth/)** | Turn an idea or a photo into artwork in ten styles — a vision model, a language model and an image model working together on one Intel GPU. | Docker |
-| **[13 · AI Art Studio](demos/13_ai_art_studio/)** | One sentence becomes a finished creative concept — a language model writes the brief, an image model paints it, a video model animates it. | On-device |
-
-### Multimodal & orchestration
-
-*Several modalities, or several models, working together.*
-
-| Demo | What it does | Runs on |
-|------|--------------|---------|
-| **[01 · AI Studio with Gemma 4](demos/01_gemma4_multimodal_studio/)** | Run Google's Gemma 4 multimodal models on Intel GPUs — text, images, documents, OCR, charts, screenshots, audio and video in one notebook. | Docker |
-| **[14 · Multi-Model Orchestration](demos/14_multi_model_orchestration/)** | One director model writes briefs for four specialist models, which then work in parallel on separate GPU tiles and get reviewed at the end. | Docker |
+| **[🔭 YOLO26 Vision Lab](demos/09_yolo26_vision_lab/)** | One computer-vision model, five tasks — detect, segment, pose, oriented boxes and classify — on a single Intel Arc Pro card. | PyTorch on-device |
+| **[🏥 The Imaging Center — Radiology Assistant](demos/15_medical_image_analysis/)** | A vision-language model reads a medical image and writes a structured report — findings, impression, and follow-up questions you can ask. | vLLM in Docker |
+| **[🔧 The Inspection Line — Defect Detection](demos/10_defect_detection/)** | A vision-language model inspects a manufactured part and returns a structured QC report with a PASS / FAIL / REWORK disposition. | vLLM in Docker |
+| **[🛒 The Smart Shelf — Product Recognition](demos/16_product_recognition/)** | Point the model at a product photo and get an identification, feature list, a price estimate and cross-sell recommendations. | PyTorch on-device |
 
 Every demo has its own page with a pipeline diagram, its inputs and outputs, and the models it can run. The full reference table is in [docs/CATALOG.md](docs/CATALOG.md).
 
@@ -140,7 +109,7 @@ All demos follow the same shape, so once you have run one you can read any of th
 | **Zero-click first result** | *Run All* runs the pipeline once on a built-in sample, so you see real output before touching anything. |
 | **Interactive** | Every demo has controls inline in the notebook. Most also open a full-screen app you can share with a colleague. |
 | **Bring your own input** | Every demo accepts your own file, image, audio or text alongside the samples. |
-| **Yours to keep running** | Models are served locally. Nothing is sent anywhere, and a cleanup cell releases the GPU when you are done. |
+| **Yours to keep running** | Models are served locally on your own GPU. Nothing is sent to a cloud service, and a cleanup cell releases the GPU when you are done. |
 
 ---
 
@@ -151,7 +120,8 @@ All demos follow the same shape, so once you have run one you can read any of th
 | [docs/SETUP.md](docs/SETUP.md) | Driver, Docker and Python setup, start to finish |
 | [docs/CATALOG.md](docs/CATALOG.md) | Every demo, model and container image in one table |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | The problems people actually hit, and their fixes |
-| [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) | How to add a demo |
+| [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) | How to add a demo, and how releases work |
+| [CHANGELOG.md](CHANGELOG.md) | What changed in each release |
 | [NOTICE](NOTICE) | Third-party models, datasets and their licences |
 | [DISCLAIMER.md](DISCLAIMER.md) | Terms of use — evaluation only, provided "as is" |
 | [RESPONSIBLE_AI.md](RESPONSIBLE_AI.md) | Responsible use — GenAI &amp; agentic best practices, human-rights notice |
@@ -178,6 +148,12 @@ Nothing is collected from your use of these notebooks; everything runs locally o
 These demos generate content and include agentic and interactive examples. Please review AI outputs before relying on them, verify facts and references, and remember you are responsible for any action taken on generated content. Full best-practices for generative and agentic use are in [RESPONSIBLE_AI.md](RESPONSIBLE_AI.md).
 
 Intel is committed to respecting human rights and avoiding complicity in human rights abuses. See [Intel's Global Human Rights Principles](https://www.intel.com/content/www/us/en/policy/policy-human-rights.html). Intel's products and software are intended only to be used in applications that do not cause or contribute to a violation of an internationally recognized human right. Report any potentially inappropriate use to responsible-ai@intel.com.
+
+## Contributors
+
+Built by the Intel XPU AI demos team:
+
+[@akashdhamasia12](https://github.com/akashdhamasia12) · [@YuningQiu](https://github.com/YuningQiu) · [@ctao456](https://github.com/ctao456) · [@yogit2020](https://github.com/yogit2020) · [@GopeshKh](https://github.com/GopeshKh) · [@gilliean](https://github.com/gilliean) · [@ahmedintel](https://github.com/ahmedintel) · [@mins2022](https://github.com/mins2022) · [@jooncho1](https://github.com/jooncho1) · [@258SusanLiu](https://github.com/258SusanLiu) · [@vvravi1](https://github.com/vvravi1) · [@dunniie](https://github.com/dunniie) · [@zhiqitao-intel](https://github.com/zhiqitao-intel) · [@rdower](https://github.com/rdower) · [@RamaKaramsetty](https://github.com/RamaKaramsetty)
 
 ## Licence
 
